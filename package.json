@@ -26,7 +26,9 @@
     "electron:build:mac": "npm run release:gate && npm run build && npm run package:prepare-mac-ffmpeg && npm run package:mac && npm run release:verify:mac && npm run release:verify:mac-apps && npm run release:smoke:packaged",
     "lint": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "electron:dev:linux": "npm run build:electron && npm run build:game-preload && cross-env RIFTLITE_OPEN_DEVTOOLS=1 npm run electron:dev",
+    "electron:build:linux": "npm run release:gate && npm run build && electron-builder --linux --publish never"
   },
   "dependencies": {
     "date-fns": "^4.1.0",
@@ -119,6 +121,11 @@
       "icon": "build/icon.icns",
       "identity": "-",
       "artifactName": "RiftLiteBetaInstall-${arch}.${ext}"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "resources/riftlite-taskbar-icon.png",
+      "category": "Utility"
     },
     "toolsets": {
       "nsis": "1.2.1"
