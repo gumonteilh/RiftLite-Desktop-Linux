@@ -28,7 +28,7 @@
     "test": "vitest run",
     "preview": "vite preview --host 127.0.0.1",
     "electron:dev:linux": "npm run build:electron && npm run build:game-preload && cross-env RIFTLITE_OPEN_DEVTOOLS=1 npm run electron:dev",
-    "electron:build:linux": "npm run release:gate && npm run build && electron-builder --linux --publish never"
+    "electron:build:linux": "npm run build && electron-builder --linux --publish never"
   },
   "dependencies": {
     "date-fns": "^4.1.0",

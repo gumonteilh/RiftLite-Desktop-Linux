@@ -35,6 +35,10 @@ export class UpdaterService {
   ) {
     this.enabled = options.enabled ?? true;
     this.isMac = (options.platform ?? process.platform) === "darwin";
+    if (process.platform == 'linux') {
+      // TODO handle autoUpdate after first release of Linux appImage package
+      return;
+    }
     if (!this.enabled) {
       this.status = {
         state: "not-available",
